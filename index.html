@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saioa Bacigalupe · Recursos / Baliabideak</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--fg:#1d2433;--soft:#586074;--line:#dde1ea;--c:#1f6f96;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#161a23;--fg:#eef0f5;--soft:#aab1c2;--line:#333a4a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:1.05rem/1.6 "Atkinson Hyperlegible",system-ui,sans-serif}
+.wrap{max-width:1000px;margin:auto;padding:1.2rem}
+h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.1;margin:1.5rem 0 .5rem}
+p{max-width:65ch}
+button,input{font:inherit;color:inherit}
+button{background:none;border:2px solid var(--line);border-radius:2rem;padding:.3rem 1rem;cursor:pointer}
+button[aria-pressed=true]{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+:focus-visible{outline:3px solid #e8a200;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.top{justify-content:space-between}
+/* Menú de lápices */
+nav{display:grid;gap:.45rem;margin:1.5rem 0}
+nav button{display:flex;align-items:center;border:0;border-radius:0;padding:0;text-align:left;background:none!important;color:var(--fg)!important}
+.pencil{width:3rem;height:1.5rem;background:var(--c);position:relative;margin-right:2.2rem;flex:none}
+.pencil:after{content:"";position:absolute;left:100%;border-block:.75rem solid transparent;border-left:1.6rem solid #e6c39a}
+.pencil:before{content:"";position:absolute;left:calc(100% + 1.05rem);top:.5rem;border-block:.25rem solid transparent;border-left:.55rem solid var(--c);z-index:1}
+nav button[aria-pressed=true] .pencil{width:7rem}
+nav button[aria-pressed=true] span:last-child{font-weight:700;border-bottom:3px solid var(--c)}
+.pencil{transition:width .25s}
+nav button span:last-child{padding-bottom:.1rem;background:linear-gradient(var(--c),var(--c)) left bottom/0 3px no-repeat;transition:background-size .35s}
+nav button:hover .pencil,nav button:focus-visible .pencil{width:5rem}
+nav button[aria-pressed=true]:hover .pencil{width:8rem}
+nav button[aria-pressed=false]:hover span:last-child,nav button[aria-pressed=false]:focus-visible span:last-child{background-size:100% 3px}
+@media(prefers-reduced-motion:reduce){.pencil,nav button span:last-child{transition:none}}
+input[type=search]{width:100%;padding:.7rem 1rem;border:2px solid var(--line);border-radius:.4rem;background:var(--bg);margin:.5rem 0}
+h2{border-bottom:5px solid var(--c);padding-bottom:.3rem;margin-top:2rem}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:0 2rem}
+article{border-bottom:1px solid var(--line);padding:1rem 0}
+h3{margin:0;font-size:1.15rem}
+a{color:inherit;text-decoration-color:var(--c);text-decoration-thickness:2px}
+.tema{grid-column:1/-1;margin-top:1.5rem;font-size:1.35rem}
+.bloque{margin:1rem 0}
+summary{display:flex;align-items:center;cursor:pointer;list-style:none;padding:.4rem 0;border-bottom:4px solid var(--c)}
+summary::-webkit-details-marker{display:none}
+.clip{width:4rem;height:1.55rem;flex:none;margin-right:.8rem;fill:none;stroke:var(--c);stroke-width:4;transform:rotate(-25deg);transition:transform .25s}
+.clip .punta{stroke:#e6c39a}
+details[open] .clip{transform:none}
+.nombre{font-weight:700;font-size:1.25rem;flex:1}
+.num{border:2px solid var(--c);border-radius:2rem;padding:0 .7rem;margin-left:.5rem}
+.bloque .list{padding-top:.8rem;gap:.8rem}
+.list article{border:0;border-left:6px solid var(--c);padding:.3rem 0 .3rem .8rem;overflow-wrap:anywhere}
+.list{margin-bottom:1rem}
+.vacio{border-left:6px solid var(--c);padding-left:.8rem}
+@media(max-width:500px){.clip{width:3rem}}
+@media(prefers-reduced-motion:reduce){.clip{transition:none}}
+form{display:grid;gap:.8rem;max-width:32rem}
+form input:not([type=checkbox]),textarea{display:block;width:100%;font:inherit;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:.4rem;padding:.5rem}
+#send{justify-self:start}
+button:disabled{opacity:.5;cursor:not-allowed}
+small{color:var(--soft);display:block}
+footer{margin-top:3rem;border-top:1px solid var(--line);padding-top:1rem;color:var(--soft);font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header>
+  <div class="row top"><strong><a href="#sobre" style="text-decoration:none">Saioa Bacigalupe</a></strong><div class="row" id="ui" role="group"></div></div>
+  <h1 id="title"></h1>
+  <p id="intro"></p>
+ </header>
+ <nav id="nav"></nav>
+ <input type="search" id="q">
+ <div class="row"><span id="flabel"></span><span class="row" id="filters" role="group"></span></div>
+ <main>
+  <h2 id="h"></h2>
+  <div class="row" id="areas" role="group"></div>
+  <p id="desc"></p>
+  <div id="list"></div>
+ </main>
+ <section id="sobre"><h2 id="sh"></h2><p id="st"></p><p id="sc"></p>
+ <form id="f">
+  <label><span id="ln"></span><input name="name" required autocomplete="name"></label>
+  <label><span id="le"></span><input type="email" name="email" required autocomplete="email"></label>
+  <label><span id="lm"></span><textarea name="message" rows="5" required></textarea></label>
+  <input type="checkbox" name="botcheck" style="display:none" tabindex="-1">
+  <small id="priv"></small>
+  <button id="send"></button>
+  <p id="estado" role="status"></p>
+ </form></section>
+ <footer>Made by Saioa Bacigalupe, helped with AI. This work is licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International</a>.</footer>
+</div>
+<script>
+/* ===== CÓMO AÑADIR UN RECURSO =====
+   Copia una línea dentro de RECURSOS y cambia sus datos:
+   s: sección (hlh, eip1, eip2, hez, doc)
+   l: idiomas del recurso: ["es"], ["eu"], ["es","eu"], ["en"]
+   g: tema (red, res, emp, ons, ong, lgt, bio; si no pones nada, va en Otros)
+   t: título · u: enlace · d: descripción en castellano y euskera · tags
+   Cada recurso se escribe UNA sola vez. */
+const RECURSOS=[
+ {s:"hez",g:"emp",l:["es"],t:"El entrevistador",u:"https://www.youtube.com/watch?v=9g103OsEzh0",d:{es:"Vídeo sobre prejuicios.",eu:"Aurreiritziei buruzko bideoa."},tags:"#prejuicios #aurreiritziak"},
+ {s:"hez",g:"emp",l:["eu"],t:"Gailurra dinamika",u:"https://docs.google.com/document/d/1ukatRAFWoTqj64rtcDnXEEim2bBrSlOXOtrmU6-knrA/edit?tab=t.0",d:{es:"Dinámica para trabajar la solidaridad.",eu:"Elkartasuna lantzeko dinamika."},tags:"#elkartasuna"},
+ {s:"hez",g:"emp",l:["es"],t:"Descendents. Documental completo (VOSE)",u:"https://www.youtube.com/watch?v=G5ZvFKzD8hk",d:{es:"Documental sobre antirracismo, en versión original subtitulada en castellano.",eu:"Antirrazismoari buruzko dokumentala, jatorrizko bertsioan, gaztelaniazko azpitituluekin."},tags:"#antirracismo"},
+ {s:"hez",g:"red",l:["eu"],t:"#roljokua",u:"https://drive.google.com/file/d/15rdSHIZ0re_GIG5YA3-Uo_vSVFqPJlEz/view?usp=sharing",d:{es:"Juego de rol sobre redes sociales.",eu:"Sare sozialei buruzko rol-jokoa."},tags:"#roljokua"},
+ {s:"hez",g:"red",l:["en"],t:"The Ciberbully film (2005)",u:"https://www.youtube.com/watch?v=d3JByEgC1KI&t=1s",d:{es:"Película sobre el ciberacoso.",eu:"Ziberjazarpenari buruzko filma."},tags:"#cyberbullying"},
+ {s:"hez",g:"red",l:["eu"],t:"Sare sozialen erabilera ikerketa MU",u:"https://www.youtube.com/watch?v=ZxfBujbxv-s",d:{es:"Estudio sobre el uso de las redes sociales.",eu:"Sare sozialen erabilerari buruzko ikerketa."},tags:"#saresozialak #rrss"},
+ {s:"hez",g:"red",l:["es"],t:"Menores en la red. Informe Semanal",u:"https://www.rtve.es/play/videos/informe-semanal/informe-semanal-menores-red/4977462/",d:{es:"Reportaje de RTVE.",eu:"RTVEren erreportajea."},tags:"#redessociales"},
+ {s:"hez",g:"red",l:["eu"],t:"Euskadiko gazteak eta sare sozialak (Behatokia)",u:"https://www.gazteaukera.euskadi.eus/albistea/2024/gebek-gazteak-eta-sare-sozialak-euskadiko-gazteen-erabilera-ohiturak-2023an-izeneko-txostena-argitaratu-du/webgaz00-ovjconte/eu/",d:{es:"Informe sobre los hábitos de uso de la juventud vasca en 2023.",eu:"Euskadiko gazteen 2023ko erabilera-ohiturei buruzko txostena."},tags:"#saresozialak #rrss"},
+ {s:"hez",g:"res",l:["es"],t:"«El dolor es inevitable, el sufrimiento es opcional». Boris Cyrulnik",u:"https://www.youtube.com/watch?v=_IugzPwpsyY",d:{es:"Vídeo sobre resiliencia.",eu:"Erresilientziari buruzko bideoa."},tags:"#erresilientzia #resiliencia"},
+ {s:"hez",g:"red",l:["en"],t:"Trailer: Cyberbully (Channel 4)",u:"",d:{es:"Educar en redes sociales: ciberacoso.",eu:"Sare sozialetan hezten: ziberjazarpena."},tags:"#cyberbullying #saresozialak #rrss"},
+ {s:"hez",g:"res",l:["es"],t:"Ocho lecciones de educación emocional. Begoña Ibarrola",u:"",d:{es:"Resiliencia.",eu:"Erresilientzia."},tags:"#erresilientzia #resiliencia"},
+ {s:"hez",g:"emp",l:["es"],t:"El vídeo danés que nos recuerda lo fácil que es encasillar",u:"",d:{es:"Empatía, solidaridad y prejuicios.",eu:"Enpatia, elkartasuna eta aurreiritziak."},tags:"#prejuicios #aurreiritziak #elkartasuna"},
+ {s:"hez",g:"ons",l:["en"],t:"Tea and Consent",u:"",d:{es:"El consentimiento explicado con una taza de té.",eu:"Onespena, te katilu baten bidez azalduta."},tags:"#consentimiento #errespetua"},
+ {s:"hez",g:"ons",l:["es","eu"],t:"Consent is everything",u:"http://www.consentiseverything.com/",d:{es:"Web sobre el consentimiento.",eu:"Onespenari buruzko webgunea."},tags:"#consentimiento #onespena"},
+ {s:"hez",g:"ong",l:["es","eu"],t:"Bienestar emocional en centros / Ongizate emozionala",u:"",d:{es:"Bienestar emocional y prevención del suicidio.",eu:"Ongizate emozionala eta suizidioaren prebentzioa."},tags:"#arriskupsikosozialak #riesgospsicosociales #suizidioa"},
+ {s:"hez",g:"lgt",l:["eu"],t:"Koloretan (maiatzak 17)",u:"",d:{es:"Diversidad LGTBIQ+.",eu:"LGTBIQ+ aniztasuna."},tags:"#askeizan #lgtbiq+ #lgtbiq+fobia #m17 #17m"},
+ {s:"hez",g:"bio",l:["es"],t:"Nevenka (serie)",u:"https://www.filmaffinity.com/es/film219049.html",d:{es:"Violencia. Apartado en construcción.",eu:"Biolentzia. Atala eraikitzen."},tags:"#biolentzia #violencia"}
+];
+const TEMAS={red:{es:"Educar en redes sociales",eu:"Sare sozialetan hezten"},res:{es:"Resiliencia",eu:"Erresilientzia"},emp:{es:"Empatía y solidaridad",eu:"Enpatia eta elkartasuna"},ons:{es:"Consentimiento",eu:"Onespena"},ong:{es:"Bienestar emocional",eu:"Ongizate emozionala"},lgt:{es:"LGTBIQ+",eu:"LGTBIQ+"},bio:{es:"Violencia",eu:"Biolentzia"},pnor:{es:"Normativa",eu:"Araudia"},pdat:{es:"Accidentes: datos y noticias",eu:"Istripuak: datuak eta albisteak"},pmat:{es:"Riesgos y materiales de aula",eu:"Arriskuak eta gelarako materialak"},pesp:{es:"Riesgos específicos",eu:"Arrisku espezifikoak"},ppsi:{es:"Psicosociales y salud emocional",eu:"Arrisku psikosozialak eta osasun emozionala"},paux:{es:"Primeros auxilios",eu:"Lehen sorospenak"},prcp:{es:"RCP y atragantamientos",eu:"BBB eta eztarria trabatzea"},pcas:{es:"Casos reales y noticias",eu:"Benetako kasuak eta albisteak"},lnorm:{es:"Normativa",eu:"Araudia"},lcon:{es:"Convenios y negociación colectiva",eu:"Hitzarmenak eta negoziazio kolektiboa"},lnom:{es:"Nóminas y salario",eu:"Nominak eta soldata"},ljor:{es:"Jornada, descansos y permisos",eu:"Lanaldia, atsedenak eta baimenak"},ldes:{es:"Despido e indemnizaciones",eu:"Kaleratzeak eta kalte-ordainak"},lhog:{es:"Empleo del hogar",eu:"Etxeko langileak"},lss:{es:"Seguridad Social y prestaciones",eu:"Gizarte Segurantza eta prestazioak"},lase:{es:"Asesoría gratuita",eu:"Doako aholkularitza"},lcas:{es:"Actualidad y casos",eu:"Albisteak eta kasuak"},oaut:{es:"Autoconocimiento",eu:"Norbere burua ezagutzea"},omar:{es:"Marca personal y competencias",eu:"Marka pertsonala eta gaitasunak"},ocv:{es:"Currículum y carta",eu:"Curriculuma eta gutuna"},oent:{es:"Entrevista de trabajo",eu:"Lan elkarrizketa"},ogru:{es:"Dinámicas grupales",eu:"Talde dinamikak"},ocor:{es:"Cortometrajes",eu:"Film laburrak"},ofor:{es:"Sigue formándote",eu:"Jarraitu prestatzen"},otros:{es:"Otros temas",eu:"Beste gai batzuk"}};
+/* PRL: idioma|título|enlace, bajo su tema (#...) */
+let tema;
+`
+#pnor
+es|Ley de PRL (vídeo)|https://www.youtube.com/watch?v=uScxSexsPfE
+es|Legislación de seguridad y salud (Osalan)|https://www.osalan.euskadi.eus/contenidos/libro/legislacion_201705/es_asma/adjuntos/osalan_legislacion_seguridad_salud_trabajo_generales_especificas.pdf
+es|PRL del Departamento de Educación (Gobierno Vasco)|https://www.euskadi.eus/personal-sprl-seguridad-vial-laboral/web01-a2hsprl/es/#formacion
+#pdat
+es|Noticias de accidentes laborales (EITB)|https://www.eitb.eus/es/tag/accidentes-laborales/
+es|Estadísticas de Osalan|http://www.osalan.euskadi.eus/estadisticas-osalan/?r01kQry=tC%3Aeuskadi%3BtF%3Aopendata%3BtT%3Aestadistica%3Bm%3AstatisticDiffusionDate.BETWEEN.01%2F01%2F2018%2C31%2F12%2F2018%2CdocumentLanguage.EQ.es%3Bo%3AcontentCreateDate.DESC%3BcO%3Ar01e00000fe4e66771ba470b819e45a15e8799725%3Bp%3AInter%3B
+es|Informes del Ministerio sobre accidentes|http://www.mites.gob.es/estadisticas/eat/welcome.htm
+es|Accidente en prácticas (El País)|https://elpais.com/sociedad/2019/03/11/actualidad/1552326093_172406.html
+es|Accidente in itinere (Deia, 2023)|https://www.deia.eus/bizkaia/2023/01/16/juez-considera-accidente-trabajo-siniestro-6348585.html
+es|Visión Zero en Oslo (Ciclosfera)|https://ciclosfera.com/a/la-ciudad-sin-victimas?fbclid=IwAR3DYTSkNAOjdBRwOcJNDIWJ-fA_UyUBesBSmFOkTvleQREMb80EElW8wM8
+#pmat
+en|Percepción del riesgo (Susanna Hertrich)|http://www.susannahertrich.com/work/risk-i-iii/
+en|Hazard, Risk & Safety: evaluación y percepción del riesgo (vídeo)|https://www.youtube.com/watch?v=PZmNZi8bon8&t=1s
+es|Factores de riesgo y su prevención (presentación)|https://www.slideshare.net/antonioguirao/unidad-3-factores-de-riesgo-y-su-prevencin?ref=http://descargas.educalab.es/cedec/proyectoedia/FP/FOL/bloque01_prevencion/contenido/prev_riesgos_03/index.html
+es|Cómic de salud laboral (UGT)|https://www.ugt.es/sites/default/files/comic-web-salud-laboral.pdf
+es|Dinámicas de PRL (FOLSusana)|http://folsusana.blogspot.com/2019/11/dinamicas-prl.html
+es|Formación en línea (Universitat de València)|https://www.uv.es/sfpenlinia/cas/index.html
+es|Prevencion10|https://www.prevencion10.es/
+es|Material didáctico de seguridad y salud (Osalan)|http://www.osalan.euskadi.eus/informacion/formacion-profesional-gaztetxoko/s94-contpreb/es/
+#pesp
+es|Manual de artes gráficas (CCOO)|https://fsc.ccoo.es/967870529912595390be49b5002075ca000050.pdf
+es|Cartel de maquinaria (Osalan)|http://www.osalan.euskadi.eus/contenidos/informacion/osalan_servi_carteles/es_def/adjuntos/cartel_osalan_maquinaria.pdf
+es|Informe sobre soldadura|http://www.euskadi.eus/contenidos/libro/higiene_200920/es_200920/adjuntos/El%20%20Soldador.pdf
+es|Fuego (Padlet)|https://padlet.com/saioa_hezkuntza/lpo-fol-atxuri-24-25-50zw5vkg7kyv/wish/PR3NWxKO5PGkZb0O
+#ppsi
+es|Guía de riesgos psicosociales en la empresa (Osalan)|http://www.osalan.euskadi.eus/libro/guia-de-prevencion-de-riesgos-psicosociales-dirigida-al-delegado-o-delegada-de-prevencion/s94-osa9999/es/adjuntos/guia_riesgos_psicosociales_para_delegados_y_delegadas.pdf
+es|Salud emocional (Osakidetza)|https://www.osakidetza.euskadi.eus/cuida-salud/-/salud-emocional/
+#paux
+es|Recomendaciones de soporte vital básico (2010)|https://anestesiar.org/2010/soporte-vital-basico-en-el-paciente-adulto-recomendaciones-2010/
+es|Guía de primeros auxilios (SAMUR Madrid)|https://www.madrid.es/UnidadesDescentralizadas/Emergencias/Samur-PCivil/Samur/ApartadosSecciones/09_QueHacerEnEmergencias/Ficheros/Guia_PrimerosAuxilios_SAMUR.pdf
+es|Vídeo resumen (Cruz Roja)|https://www.youtube.com/watch?v=yGItJCrMnBw
+es|Emergencias sanitarias (Osakidetza)|https://www.osakidetza.euskadi.eus/emergencias/ab84-emecon/es/
+es|Cartera de servicios de Emergentziak (2019)|https://www.osakidetza.euskadi.eus/contenidos/informacion/osk_emerge_nuestros_recursos/es_def/adjuntos/CARTERA%20DE%20%20SERVICIOS%20DE%20EMERGENTZIAK%202019.pdf
+es|Primeros auxilios (charla TED, Gijón)|
+es|Primeros auxilios y RCP (Osakidetza)|
+#prcp
+es|RCP a ritmo de SloMo (Zapeando)|https://www.lasexta.com/programas/zapeando/pegadizo-tutorial-como-hacer-rcp-ritmo-slomo-chanel-llama-rapido-112-empieza-reanimaciononon_20220916632371aa891aaf0001b6007e.html?so=so%3Asour-facebook%3Acn-zapeando
+es|Atragantamientos (DYA Gipuzkoa)|https://www.youtube.com/watch?v=xnV1EBGWuN4
+es|Reanimación cardiopulmonar (Cruz Roja Bizkaia)|https://www.youtube.com/watch?v=FEayzgNGGBQ
+en|RCP con Staying Alive (British Heart Foundation)|https://www.youtube.com/watch?v=QL4LHPvC3zk
+es|Posición lateral de seguridad (Cruz Roja Bizkaia)|https://www.youtube.com/watch?v=gbsa_uMjHIQ
+en|Ahogamiento y RCP (UGAPA, Bondi)|https://www.youtube.com/watch?v=qMoTaAnUy0k
+#pcas
+es|Cada minuto sin reanimación cuenta (SEC)|https://secardiologia.es/comunicacion/notas-de-prensa/notas-de-prensa-sec/3223-tras-parada-cardiaca-cada-minuto-sin-actuar-reduce-posibilidade-supervivencia
+es|A partir del minuto 6, la supervivencia se reduce a la mitad (20 minutos)|https://www.20minutos.es/noticia/1782064/0/sobrevivir/parada-cardiorrespiratoria/sexto-minuto/
+es|Accidente en Alicante (Cadena SER)|http://cadenaser.com/emisora/2018/01/27/radio_alicante/1517044997_193855.html
+es|Atragantamiento (Cadena SER)|http://cadenaser.com/emisora/2018/01/10/radio_baza/1515580970_237419.html
+es|Parada cardiorrespiratoria en el fútbol (20 minutos)|https://www.20minutos.es/noticia/2322228/0/parada-cardiaca-salvado/reanimacion-cardiorrespiratoria-rcp/madrid-futbol-salud/
+es|El beso de la vida (La Gaceta)|https://www.lagaceta.com.ar/blogs/ensaladacesario/732849/beso-vida-fotografia-rocco-morabito.html
+es|«No he podido salvarlo» (Cadena SER, 2023)|https://cadenaser.com/nacional/2023/01/05/siempre-es-mejor-hacer-algo-mal-que-no-hacer-nada-el-contundente-mensaje-de-un-medico-tras-perder-a-un-paciente-en-parada-cardiorrespiratoria-cadena-ser/
+es|Historia de la reanimación (Reanimando)|https://reanimando.es/2022/01/03/dispositivos-para-atragantamiento/
+`.trim().split("\n").forEach(x=>{
+ if(x[0]==="#"){tema=x.slice(1);return}
+ const [l,t,u]=x.split("|");
+ RECURSOS.push({s:"eip1",a:"prl",g:tema,l:[l],t,u,d:{es:"",eu:""},tags:"#prl"});
+});
+/* Derecho Laboral: título|enlace ("eu:" delante si está en euskera) */
+`#lnorm
+Constitución Española|https://www.boe.es/buscar/doc.php?id=BOE-A-1978-31229
+Estatuto de los Trabajadores|https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430&tn=2&p=20170513
+Norma internacional: OIT (vídeo)|https://www.youtube.com/watch?time_continue=76&v=VzXwkDHtRXc&feature=emb_logo
+Guía laboral (Ministerio)|http://www.mitramiss.gob.es/es/Guia/index.htm
+Resumen de la reforma laboral 2021|https://www.cuestioneslaborales.es/resumen-de-la-reforma-laboral-2021-rdl-32-2021/#formativos
+5 minutos sobre la reforma laboral (Cadena SER)|https://www.youtube.com/watch?v=T0EhvKnf3Lw
+#lcon
+Convenios colectivos (Gobierno Vasco)|https://www.euskadi.eus/gobierno-vasco/-/convenios-colectivos/
+Convenios de Bizkaia|http://www.euskadi.eus/contenidos/informacion/5229/es_2287/adjuntos/CONVENIOS_BIZKAIA.pdf
+Convenio estatal de química|https://www.boe.es/diario_boe/txt.php?id=BOE-A-2018-11368
+Convenio de artes gráficas (hasta 2021)|https://www.boe.es/diario_boe/txt.php?id=BOE-A-2020-9710
+Convenio de construcción (hasta 2021)|
+Vigencia del convenio del metal (El País)|https://elpais.com/ccaa/2014/03/24/paisvasco/1395683993_164223.html
+Huelga del metal en Bizkaia, 2022 (EITB)|https://www.eitb.eus/es/noticias/economia/detalle/9002706/el-metal-de-bizkaia-vivira-nueva-jornada-de-paro-tercera-este-miercoles-por-su-convenio-provincial/?utm_source=02-11-22&utm_medium=Newsletter&utm_content=General&utm_campaign=General
+Química: negociación 2018 (UGT)|http://www.ugt-fica.org/41-ultimas-noticias/1778-arranca-la-negociacion-colectiva-2018-en-el-sector-quimico
+Química: acuerdos 2018 (CCOO)|http://www.industria.ccoo.es/noticia:308631--Preacuerdo_en_el_Convenio_de_la_Quimica
+La patronal rompe la mesa del metal (LAB)|http://www.lab.eus/lab-sindikatua/argitalpenak/koaderno-sindikalak/index.php?option=com_content&view=article&id=2382:la-patronal-rompe-la-mesa-de-negociacion-del-metal-de-bizkaia-y-en-gipuzkoa-se-enroca-en-la-aplicacion-de-la-reforma-laboral-&catid=21:metalgintza&Itemid=301
+CCOO plantea reabrir la mesa del metal (Deia)|http://www.deia.com/2017/05/12/economia/ccoo-plantea-reabrir-la-mesa-del-metal-vizcaino
+Absentismo en el metal de Bizkaia (FVEM)|https://www.fvem.es/images/documentos/Absentismo_2015.pdf
+Otros sindicatos: CNT|http://www.cnt-sindikatua.org
+Representatividad sindical en Euskadi (Diario Vasco)|https://www.diariovasco.com/economia/presume-representacion-historica-20190617144717-nt.html
+Representatividad por comunidades (Cinco Días)|https://cincodias.elpais.com/cincodias/2018/05/02/midinero/1525262334_562360.html
+Huelga del 14D de 1988 (El País)|https://elpais.com/economia/2018/12/13/actualidad/1544732904_088075.html
+Huelga «novatoria» (20 minutos)|https://www.20minutos.es/noticia/2916425/0/huelga-global-24-31-diciembre-sigue-pie-empresa-acudira-al-tsjc-por-considerarla-abusiva/
+100 años de la huelga por las 40 horas (Deia)|
+Conflicto PCB-ITP (vídeo)|
+#lnom
+Orden sobre el recibo de salarios (BOE)|https://www.boe.es/boe/dias/2014/11/11/pdfs/BOE-A-2014-11637.pdf
+Plantilla de nómina (hoja de cálculo)|https://docs.google.com/spreadsheets/d/1H7qJ3yfEcqLNyydbu4CN1r0vLFuGVslQ8t1Lj7ZCMTY/edit?usp=sharing
+Percepciones no salariales exentas|http://www.tiemposmodernos.eu/percepciones-no-salariales-exentas/
+Bases y tipos de cotización|http://www.seg-social.es/Internet_1/Trabajadores/CotizacionRecaudaci10777/Regimenes/RegimenGeneraldelaS10957/TablasResumendebase9932/Parametrosrelaciona730/index.htm
+SMI 2021 (BOE)|https://www.boe.es/buscar/doc.php?id=BOE-A-2021-15770
+Concepto y evolución del SMI|http://www.tiemposmodernos.eu/salario-minimo-interprofesional-concepto-y-evolucion/
+Salariominimo.es: comparativa europea|http://www.salariominimo.es/
+El mileurismo como salario mínimo (elDiario.es)|https://www.eldiario.es/economia/mileurismo-convierte-salario-minimo-espanoles_1_8732635.html?fbclid=IwAR0isCX0OF3RL2K1WZnKzKo4ZS98SwRB1Qc7FEN8Vy9_kJjLH6kvuB6pg1I
+Brecha salarial en Euskadi (EITB)|https://www.eitb.eus/es/noticias/economia/detalle/8669828/las-cifras-que-nos-dividen-radiografia-de-brecha-salarial-en-euskadi/
+Plus por trabajo penoso: peón del zoo|https://cordopolis.eldiario.es/cordoba-hoy/tribunales/peon-zoo-cordoba-juez-le-reconozca-plus-trabajo-penoso-e-insalubre_1_8970633.html
+eu:Ba al dakigu nomina irakurtzen? (Enpresabidea)|https://www.enpresabidea.eus/ekonomia/ba-al-dakigu-nomina-irakurtzen_2175522_102.html
+#ljor
+Calendarios laborales (Gobierno Vasco)|http://www.euskadi.eus/gobierno-vasco/-/calendario-laboral/
+Calendario laboral de Euskadi 2019 (El Mundo)|https://www.elmundo.es/pais-vasco/2018/11/02/5bdc374ae2704eed1f8b45ed.html
+eu:Lau eguneko lan astea (Naiz)|https://www.naiz.eus/eu/info/noticia/20220507/lau-eguneko-lan-astea-gero-eta-gehiago-hedatzen-ari-da-munduan
+Jornada de 4 días (El País)|https://elpais.com/economia/2020/01/10/actualidad/1578657540_514696.html
+¿Vacaciones sin autorización? (El País)|https://elpais.com/economia/2017/07/28/mis_derechos/1501241846_065732.html
+Tiempos de descanso: Iberdrola (RTVE)|https://www.rtve.es/play/videos/aqui-hay-trabajo/como-deben-ser-tus-descansos/6929298/
+Días de asuntos propios (Lo Entiendo)|https://loentiendo.com/tengo-derecho-a-dias-de-asuntos-propios/#Articulos_relacionados_recomendados
+Permisos y tiempo de trabajo (abogados laboralistas)|http://www.abogados-laboralistas-empresas.com/page-dias-libre-disposicion-computar-tiempo-efectivo-trabajo-permiso-retribuido-dia-asuntos-propios.aspx
+#ldes
+Finiquito e indemnizaciones (Cinco Días)|https://cincodias.elpais.com/cincodias/2016/11/07/finanzas_personales/1478508595_741239.html
+Cálculo de indemnizaciones por despido (CGPJ)|https://www.poderjudicial.es/cgpj/es/Servicios/Utilidades/Calculo-de-indemnizaciones-por-extincion-de-contrato-de-trabajo/
+Despido y agorafobia (Noticias de Navarra)|https://www.noticiasdenavarra.com/sociedad/2023/01/05/supremo-declara-improcedente-despedir-absentismo-6332725.html
+Despido improcedente de una camarera (20 minutos)|https://www.20minutos.es/noticia/5098464/0/ordena-indemnizar-readmitir-camarera-nego-llevar-poca-ropa/
+Despido disciplinario: la Eurocopa|https://noticias.juridicas.com/actualidad/jurisprudencia/9366-despido-de-un-empleado-por-celebrar-la-eurocopa-de-futbol-estando-de-baja-por-depresion/
+Despido por correr estando de baja|https://elderecho.com/es-improcedente-despedir-a-un-trabajador-por-participar-en-una-carrera-estando-de-baja-por-un-esguince-de-tobillo
+Tabla de indemnizaciones por accidente (Las Provincias)|http://cosaspracticas.lasprovincias.es/tabla-indemnizaciones-accidente-laboral-enfermedad-profesional/
+Baremo de lesiones (BOE 2013)|http://servicios.lasprovincias.es/documentos/compensaciones-lesiones-boe-2013.pdf
+#lhog
+Empleadas del hogar (El País, 2018)|https://elpais.com/economia/2018/06/27/actualidad/1530126219_125690.html
+Empleo en el hogar familiar (Ministerio)|https://www.mites.gob.es/ficheros/ministerio/servicio_hogar/hogarfamiliar_2019.pdf
+Retribuciones en el servicio del hogar|http://www.mitramiss.gob.es/es/portada/serviciohogar/nueva-regulacion/retribuciones/index.htm
+Modelos para el servicio del hogar|http://www.mitramiss.gob.es/es/portada/serviciohogar/modelos/index.htm
+«Las empleadas de hogar no tienen paro» (Deia)|https://www.deia.eus/actualidad/sociedad/2020/04/16/empleadas-hogar-paro-viendo-situaciones/1031825.html?fbclid=IwAR1yUnnf2HUC2z6D2cY88_fNC0DMcL_fFU2hjntEiTVGLaCV5plYvSQBcwY
+#lss
+Cómo obtener el número de la Seguridad Social|https://portal.seg-social.gob.es/wps/portal/importass/importass/inicio?1dmy&urile=wcm%3Apath%3A/wps/wcm/connect/importass/importass_contenidos/solicitudes/enviar
+Guías prácticas de la Seguridad Social|https://revista.seg-social.es/category/guias-practicas/page/2/
+¿Cotizo estando en paro?|https://revista.seg-social.es/2018/02/27/cotizo-cuando-estoy-en-paro/
+Prestaciones de la Seguridad Social|http://www.seg-social.es/Internet_1/Trabajadores/PrestacionesPension10935/index.htm
+Cálculo del desempleo (SEPE)|https://sede.sepe.gob.es/dgsimulador/introSimulador.do
+¿Tengo derecho a paro? (SEPE)|https://www.sepe.es/contenidos/personas/prestaciones/quiero_cobrar_paro/soy_trabajador_por_cuenta_propia.html
+Situaciones asimiladas al alta|http://www.seg-social.es/Internet_1/Trabajadores/Afiliacion/Altasbajasyvariacio32765/Situacionasimiladaa32775/index.htm
+Guía de mutuas (UGT)|http://www.ugt.es/Publicaciones/GuiaMutuas%20WEBbbbbbbbbbbbbb.pdf
+Cotización en prácticas (elDiario.es)|https://www.eldiario.es/sociedad/Cotizacion-Seguridad-Social-FP_0_856014662.html
+Bajas por enfermedad común (Europa Press)|http://www.europapress.es/economia/laboral-00346/noticia-lunes-martes-dias-mas-bajas-laborales-enfermedad-comun-20161122122551.html
+100 años del retiro obrero (Naiz)|https://bilbotarra.naiz.eus/eu/info_bilbotarra/20190311/los-pensionistas-se-han-vuelto-a-concentrar-hoy-frente-al-ayuntamiento?fbclid=IwAR2cWqB1VaGrXFrOixn1iJdoI-O4dlA5CyL5Oy1wxBv7MooMCo-sLoj6q6A#.XIZdQGdpgS8.facebook
+#lase
+Graduados Sociales de Bizkaia (cita gratuita)|https://www.graduadosocialbizkaia.com/
+Behargintza Basauri-Etxebarri|https://www.behargintza.eus/asesoramiento-juridico-laboral/
+Asistencia jurídica gratuita (Gobierno Vasco)|https://www.euskadi.eus/justicia-gratuita-en-que-consiste/web01-a2justic/es/
+eu:Lan Harremanen Kontseilua|https://crl-lhk.eus
+#lcas
+La huella de siglos de conflicto (Naiz)|https://www.naiz.eus/eu/info/noticia/20211003/conflictos-sociales-politica-y-la-dura-vida-de-las-trabajadoras-en-los-ultimos-siglos-en-bilbo?fbclid=IwAR04_sRzYFHxXguvuXemjSmmfaE9YsaWtgAGkWsABL7sv1f43UuEtrLPefM
+Dudas laborales en verano (El País)|https://economia.elpais.com/economia/2017/07/04/mis_derechos/1499150757_546322.html
+Discriminación por razón de sexo (EITB)|https://blogs.eitb.eus/cienciayhumanismo/2012/11/25/sexismo-en-la-ciencia-el-caso-de-jennifer-y-john/
+Relaciones amorosas en el trabajo (Revista Pymes)|https://revistapymes.es/consecuencias-legales-de-las-relaciones-amorosas-en-el-trabajo/
+Camareras sin contrato (Diario Jaén)|http://www.diariojaen.es/jaen/seis-meses-de-carcel-por-tener-camareras-sin-dar-de-alta-LD4948850?fbclid=IwAR0StumpVeLb82oph90aYvyG03-3LBDrQnC62NkH-HwlRmpSs-YrkgP4d54
+Cortometraje «La pecera»|https://www.youtube.com/watch?v=V-LtlnBFRxA
+`.trim().split("\n").forEach(x=>{
+ if(x[0]==="#"){tema=x.slice(1);return}
+ let [t,u]=x.split("|");const eu=t.startsWith("eu:");if(eu)t=t.slice(3);
+ RECURSOS.push({s:"eip1",a:"lab",g:tema,l:[eu?"eu":"es"],t,u,d:{es:"",eu:""},tags:"#derecholaboral"});
+});
+/* Orientación: título|enlace */
+`#oaut
+Test de orientación: El gran recorrido|
+Test de autoconocimiento: habilidades y empleabilidad|https://elorienta.com/batan/index.php?id=cuestionarios
+#omar
+Mejorar la presencia online para buscar empleo|http://www.anairas.com/como-mejorar-presencia-online-busqueda-empleo/
+Future for Work|http://www.futureforwork.com
+Búsqueda de empleo en Google|
+Mucho más que hablar (BBVA): selección sin CV, hablar en público, certificados|https://www.bbvaaprendemosjuntos.com/es/muchomasquehablar
+Ejemplo de página «Sobre mí»|https://www.marcelopizarro.com/sobre-mi/
+Las 10 soft skills más demandadas (Cinco Días)|https://cincodias.elpais.com/cincodias/2018/12/26/fortunas/1545850501_010277.html
+Necesidades de empleo y cualificaciones, 2020 (Confebask)|https://www.confebask.es/sites/default/files/2021-04/Encuesta%20%20Cualificaciones%20%202020%20VERSI%C3%93N%20DEFINITIVA%20-%20versi%C3%B3n%20web%20reducida%20-.pdf
+#ocv
+Cómo hacer el currículum y plantillas (Lanbide)|http://www.lanbide.euskadi.eus/orientacion-lanbide/-/informacion/curriculum-vitae/
+Más plantillas de CV (Primer Empleo)|https://www.primerempleo.com/noticias/detalle-noticia-empleo.asp?id=9053
+Canva|https://www.canva.com/
+Visual CV|https://www.visualcv.com
+Europass|https://europass.cedefop.europa.eu/es/documents/curriculum-vitae
+Carta de motivación (Lanbide)|http://www.lanbide.euskadi.eus/lanbide-orientazioa/-/informazioa/aurkezpen-gutuna/
+Protección de datos y CV (Xataka, 2021)|https://www.xataka.com/pro/mandar-curriculo-que-no-te-contesten-tiene-multa-proteccion-datos-2-000-euros-no-informar-su-tratamiento-derechos-al-candidato
+#oent
+Presentación: preparar la entrevista|https://docs.google.com/presentation/d/e/2PACX-1vTQ0ipkZEl8YLpL0ljZU5ZNwv-Fh8OOUjf3rPqNv7IKHeSwLxS4EwknmjvomDKpZM4F2qcGt1hZK8Ik/pub?start=false&loop=false&delayms=3000&slide=id.g4c68a97855_0_33
+Manual del taller de entrevista (Lanbide)|http://www.lanbide.euskadi.eus/contenidos/informacion/videos_orientacion_entrevista/es_def/adjuntos/materiales%20de%20consulta/MANUAL%20COMPLETO%20TALLER%20ENTREVISTA.pdf
+Simulación de entrevista de trabajo|https://www.eunita.org/files/materials/20_es_ES.pdf
+Cortometraje «El entrevistador»|https://www.youtube.com/watch?v=faz1rNCR4Mg
+Entrevista en Vaya Semanita|https://www.youtube.com/watch?v=pKD-rhTAixs
+Una pregunta para detectar mentiras (La Información)|https://www.lainformacion.com/management/elon-musk-pregunta-mentira-entrevista-trabajo/2846193/
+La prueba de la taza de café (20 minutos, 2023)|https://www.20minutos.es/noticia/5092220/0/asi-prueba-cafe-entrevistas-trabajo-contrato-pasa/
+Inspección investiga entrevistas a azafatas (elDiario.es, 2023)|https://www.eldiario.es/sociedad/inspeccion-trabajo-investiga-empresa-obligo-quedarse-ropa-interior-candidatas-azafatas_1_9838253.amp.html
+Entrevistas de salida (Xataka)|https://www.xataka.com/empresas-y-economia/tendencia-ha-llegado-para-incomodar-a-quienes-dejan-su-trabajo-entrevistas-salida
+#ogru
+Lluvia torrencial|https://www.microsiervos.com/archivo/juegos-y-diversion/decision-bajo-la-lluvia.html
+El refugio: entrevista telefónica y en grupo|http://descargas.educalab.es/cedec/proyectoedia/FP/FOL/bloque03_empleo/contenido/busq_empleo_01/entrevista_de_trabajo_telefnica_y_en_grupo.html
+NASA|http://descargas.educalab.es/cedec/proyectoedia/FP/FOL/bloque03_empleo/contenido/busq_empleo_02/NASA.pdf
+Teléfono: Comunica|http://descargas.educalab.es/cedec/proyectoedia/FP/FOL/bloque03_empleo/contenido/busq_empleo_02/comunica.pdf
+El teléfono estropeado gestual (Verne)|https://verne.elpais.com/verne/2019/02/27/articulo/1551284552_064537.html
+#ocor
+For the Birds|https://www.youtube.com/watch?v=nYTrIcn4rjg
+Pingüinos, hormigas y...|https://www.youtube.com/watch?v=pXvBckVO7EM
+Minions|https://www.youtube.com/watch?v=g2HjT44NNYs
+The Bridge|https://www.youtube.com/watch?v=_X_AfRk9F9w&t=60s
+Carrot Crazy|https://www.youtube.com/watch?v=pidhWGD-m_A
+La carreta|
+#ofor
+Cursos de Lanbide|http://apps.lanbide.euskadi.net/apps/fr_menu?idioma=C
+Formación CCOO|https://fsc.ccoo.es/Formacion
+Formación UGT|https://formacion.ugt.es/
+Formación USO|https://www.uso.es/formacion/
+Formación CSIF|https://www.csif.es/nacional/formacion
+Formación CEBEK|https://formacion.cebek.es
+`.trim().split("\n").forEach(x=>{
+ if(x[0]==="#"){tema=x.slice(1);return}
+ const [t,u]=x.split("|");
+ RECURSOS.push({s:"eip1",a:"ori",g:tema,l:["es"],t,u,d:{es:"",eu:""},tags:"#orientacion"});
+});
+const AREAS={prl:{es:"PRL",eu:"LAP (PRL)"},lab:{es:"Derecho Laboral",eu:"Lan zuzenbidea"},ori:{es:"Orientación",eu:"Orientazioa"}};
+let area="prl";
+const COLORES=["#d6453d","#e8871e","#d9a800","#3f9b48","#159a92","#1f7fc4","#5560c0","#8250b5","#c2467f"];
+const abiertos=new Set(["eip1-pnor","eip1-lnorm","eip1-oaut","hez-red"]);
+const SECCIONES=[
+ {id:"hez",c:"#d6453d",n:{es:"Recursos de coeducación",eu:"Hezkidetza baliabideak"},d:{es:"Recursos que me han resultado útiles para trabajar la coeducación.",eu:"Niretzat hezkidetza lantzeko baliagarriak izan diren baliabideak."}},
+ {id:"hlh",c:"#e8871e",n:{es:"IPE en FP Básica",eu:"EIP HLH"},d:{es:"Itinerario Personal para la Empleabilidad en FP Básica.",eu:"Enplegagarritasunerako Ibilbide Pertsonala, Hasierako Lanbide Heziketan."}},
+ {id:"eip1",c:"#3f9b48",n:{es:"IPE I",eu:"EIP I"},d:{es:"Materiales del módulo de primer curso.",eu:"Lehenengo mailako moduluaren baliabideak."}},
+ {id:"eip2",c:"#1f7fc4",n:{es:"IPE II",eu:"EIP II"},d:{es:"Materiales del módulo de segundo curso.",eu:"Bigarren mailako moduluaren baliabideak."}},
+ {id:"doc",c:"#8250b5",n:{es:"Para docentes",eu:"Irakasleentzat"},d:{es:"Recursos para quienes se dedican a la docencia.",eu:"Irakaskuntzan aritzen direnentzako baliabideak."}}
+];
+const T={
+ es:{title:"Recursos para el aula",intro:"Soy profesora de Formación Profesional y del Máster de Deusto. Aquí comparto los materiales que me parecen útiles.",web:"Idioma de la web",q:"Buscar por título, tema o #etiqueta",f:"Recursos en:",empty:"Todavía no hay recursos publicados en esta sección.",none:"Ningún recurso coincide. Prueba otra búsqueda o activa más idiomas.",pend:"Enlace pendiente",res:"Resultados de la búsqueda",l:{es:"Castellano",eu:"Euskera",en:"Inglés"}},
+ eu:{title:"Gelarako baliabideak",intro:"Lanbide Heziketako eta Deustuko Masterreko irakaslea naiz. Hemen baliagarri iruditzen zaizkidan materialak partekatzen ditut.",web:"Webaren hizkuntza",q:"Bilatu izenburua, gaia edo #etiketa",f:"Baliabideen hizkuntza:",empty:"Oraindik ez dago baliabiderik atal honetan.",none:"Ez dago bat datorren baliabiderik. Saiatu beste bilaketa bat edo aktibatu hizkuntza gehiago.",pend:"Esteka falta da",res:"Bilaketaren emaitzak",l:{es:"Gaztelania",eu:"Euskara",en:"Ingelesa"}}
+};
+/* FORMULARIO: crea una clave gratuita en web3forms.com con tu correo
+   y pégala entre las comillas. Los mensajes te llegarán por email. */
+const CLAVE="";
+const SOBRE={
+ es:{h:"Sobre este sitio",t:"Esta web se ha creado para reunir los recursos útiles que he ido recopilando a lo largo de los años en el proceso de enseñanza. Aquí encontraréis actividades hechas por mí, también las de otros compañeros y compañeras, y las que utilizo en mis clases. Es un espacio en continuo proceso de construcción y revisión.",n:"Nombre",e:"Tu correo",m:"Mensaje",b:"Enviar mensaje",priv:"Tus datos se usan solo para responderte y se envían a través del servicio Web3Forms.",off:"El formulario todavía no está activado.",ok:"Mensaje enviado. Gracias por escribir.",ko:"No se ha podido enviar. Vuelve a intentarlo más tarde."},
+ eu:{h:"Gune honi buruz",t:"Webgune hau sortu da urteetan zehar irakaskuntza prosezuan bildu ditudan baliabide erabilgarriak biltegiratzeko. Hemen, nik egindako atazak eta baita beste lankide batzuenak eta nire klaseetan erabiltzen ditudanak topatuko dituzue. Etengabeko eraikitze eta berrikuste prozesuan dagoen gunea da.",n:"Izena",e:"Zure posta elektronikoa",m:"Mezua",b:"Bidali mezua",priv:"Zure datuak erantzuteko bakarrik erabiliko dira, eta Web3Forms zerbitzuaren bidez bidaltzen dira.",off:"Inprimakia ez dago oraindik aktibatuta.",ok:"Mezua bidali da. Eskerrik asko idazteagatik.",ko:"Ezin izan da bidali. Saiatu berriro geroago."}
+};
+const $=id=>document.getElementById(id);
+let ui="es",sec="hez",on=new Set(["es","eu","en"]);
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+function btn(parent,html,pressed,click){
+ const b=document.createElement("button");b.type="button";b.innerHTML=html;
+ b.setAttribute("aria-pressed",pressed);b.onclick=click;parent.append(b);return b;
+}
+function list(){
+ const t=T[ui],q=norm($("q").value.trim()),s=SECCIONES.find(x=>x.id===sec);
+ const items=RECURSOS.filter(r=>(q||r.s===sec&&(sec!=="eip1"||r.a===area))&&r.l.some(l=>on.has(l))&&norm([r.t,r.d.es,r.d.eu,r.tags].join(" ")).includes(q));
+ $("h").textContent=q?t.res:s.n[ui];$("desc").textContent=q?"":s.d[ui];
+ document.documentElement.style.setProperty("--c",q?"#586074":s.c);
+ const card=r=>`<article><h3>${r.u?`<a href="${r.u}" target="_blank" rel="noopener">${r.t}</a>`:r.t}</h3>${r.d[ui]?`<p>${r.d[ui]}</p>`:""}<small>${r.l.map(l=>t.l[l]).join(", ")}${r.u?"":". "+t.pend}</small><small>${r.tags}</small></article>`;
+ const vacio=`<p class="vacio">${!q&&!RECURSOS.some(r=>r.s===sec&&(sec!=="eip1"||r.a===area))?t.empty:t.none}</p>`;
+ const grupos=Object.keys(TEMAS).map((k,i)=>{const x=items.filter(r=>(r.g||"otros")===k);if(!x.length)return "";
+  const id=sec+"-"+k;
+  return `<details class="bloque" data-id="${id}" style="--c:${COLORES[i%COLORES.length]}"${abiertos.has(id)?" open":""}><summary><svg class="clip" viewBox="0 0 62 24" preserveAspectRatio="none" aria-hidden="true"><path d="M17 7H47a5 5 0 0 1 0 10H12a8 8 0 0 1 0-15H48a10 10 0 0 1 0 20H17"/><path class="punta" d="M17 22H30"/></svg><span class="nombre">${TEMAS[k][ui]}</span><span class="num">${x.length}</span></summary><div class="list">${x.map(card).join("")}</div></details>`}).join("");
+ $("list").innerHTML=!items.length?vacio:q?`<div class="list">${items.map(card).join("")}</div>`:grupos;
+ $("list").querySelectorAll("details").forEach(d=>d.ontoggle=()=>d.open?abiertos.add(d.dataset.id):abiertos.delete(d.dataset.id));
+}
+function render(){
+ const t=T[ui];document.documentElement.lang=ui;
+ document.title="Saioa Bacigalupe · "+t.title;$("title").textContent=t.title;$("intro").textContent=t.intro;$("flabel").textContent=t.f;
+ $("q").placeholder=t.q;$("q").setAttribute("aria-label",t.q);
+ ["ui","nav","filters","areas"].forEach(i=>$(i).innerHTML="");$("ui").setAttribute("aria-label",t.web);
+ [["es","Castellano"],["eu","Euskara"]].forEach(([k,n])=>btn($("ui"),n,ui===k,()=>{ui=k;render()}));
+ SECCIONES.forEach(s=>btn($("nav"),`<span class="pencil"></span><span>${s.n[ui]}</span>`,sec===s.id,()=>{sec=s.id;$("q").value="";render()}).style.setProperty("--c",s.c));
+ ["es","eu","en"].forEach(k=>btn($("filters"),t.l[k],on.has(k),()=>{on.has(k)?on.delete(k):on.add(k);render()}));
+ if(sec==="eip1")Object.keys(AREAS).forEach(k=>btn($("areas"),AREAS[k][ui],area===k,()=>{area=k;$("q").value="";render()}));
+ const o=SOBRE[ui];$("sh").textContent=o.h;$("st").textContent=o.t;
+ $("ln").textContent=o.n;$("le").textContent=o.e;$("lm").textContent=o.m;$("send").textContent=o.b;$("priv").textContent=o.priv;
+ $("send").disabled=!CLAVE;$("estado").textContent=CLAVE?"":o.off;
+ list();
+}
+$("f").onsubmit=async e=>{
+ e.preventDefault();const form=e.target,data=new FormData(form);
+ data.append("access_key",CLAVE);data.append("subject","Mensaje desde la web de recursos");
+ $("send").disabled=true;
+ try{
+  const r=await fetch("https://api.web3forms.com/submit",{method:"POST",body:data});
+  if(!(await r.json()).success)throw 0;
+  form.reset();$("estado").textContent=SOBRE[ui].ok;
+ }catch{$("estado").textContent=SOBRE[ui].ko}
+ $("send").disabled=false;
+};
+$("q").oninput=list;render();
+</script>
+</body>
+</html>
