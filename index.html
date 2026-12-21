@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="eu">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -54,10 +54,6 @@ details[open] .clip{transform:none}
 .vacio{border-left:6px solid var(--c);padding-left:.8rem}
 @media(max-width:500px){.clip{width:3rem}}
 @media(prefers-reduced-motion:reduce){.clip{transition:none}}
-form{display:grid;gap:.8rem;max-width:32rem}
-form input:not([type=checkbox]),textarea{display:block;width:100%;font:inherit;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:.4rem;padding:.5rem}
-#send{justify-self:start}
-button:disabled{opacity:.5;cursor:not-allowed}
 small{color:var(--soft);display:block}
 footer{margin-top:3rem;border-top:1px solid var(--line);padding-top:1rem;color:var(--soft);font-size:.9rem}
 </style>
@@ -77,16 +73,7 @@ footer{margin-top:3rem;border-top:1px solid var(--line);padding-top:1rem;color:v
   <p id="desc"></p>
   <div id="list"></div>
  </main>
- <section id="sobre"><h2 id="sh"></h2><p id="st"></p><p id="sc"></p>
- <form id="f">
-  <label><span id="ln"></span><input name="name" required autocomplete="name"></label>
-  <label><span id="le"></span><input type="email" name="email" required autocomplete="email"></label>
-  <label><span id="lm"></span><textarea name="message" rows="5" required></textarea></label>
-  <input type="checkbox" name="botcheck" style="display:none" tabindex="-1">
-  <small id="priv"></small>
-  <button id="send"></button>
-  <p id="estado" role="status"></p>
- </form></section>
+ <section id="sobre"><h2 id="sh"></h2><p id="st"></p></section>
  <footer>Made by Saioa Bacigalupe, helped with AI. This work is licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International</a>.</footer>
 </div>
 <script>
@@ -340,15 +327,12 @@ const T={
  es:{title:"Recursos para el aula",web:"Idioma de la web",q:"Buscar por título, tema o #etiqueta",f:"Recursos en:",empty:"Todavía no hay recursos publicados en esta sección.",none:"Ningún recurso coincide. Prueba otra búsqueda o activa más idiomas.",pend:"Enlace pendiente",res:"Resultados de la búsqueda",l:{es:"Castellano",eu:"Euskera",en:"Inglés"}},
  eu:{title:"Gelarako baliabideak",web:"Webaren hizkuntza",q:"Bilatu izenburua, gaia edo #etiketa",f:"Baliabideen hizkuntza:",empty:"Oraindik ez dago baliabiderik atal honetan.",none:"Ez dago bat datorren baliabiderik. Saiatu beste bilaketa bat edo aktibatu hizkuntza gehiago.",pend:"Esteka falta da",res:"Bilaketaren emaitzak",l:{es:"Gaztelania",eu:"Euskara",en:"Ingelesa"}}
 };
-/* FORMULARIO: crea una clave gratuita en web3forms.com con tu correo
-   y pégala entre las comillas. Los mensajes te llegarán por email. */
-const CLAVE="";
 const SOBRE={
- es:{h:"Sobre este sitio",t:"Esta web se ha creado para reunir los recursos útiles que he ido recopilando a lo largo de los años en el proceso de enseñanza. Aquí encontraréis actividades hechas por mí, también las de otros compañeros y compañeras, y las que utilizo en mis clases. Es un espacio en continuo proceso de construcción y revisión.",n:"Nombre",e:"Tu correo",m:"Mensaje",b:"Enviar mensaje",priv:"Tus datos se usan solo para responderte y se envían a través del servicio Web3Forms.",off:"El formulario todavía no está activado.",ok:"Mensaje enviado. Gracias por escribir.",ko:"No se ha podido enviar. Vuelve a intentarlo más tarde."},
- eu:{h:"Gune honi buruz",t:"Webgune hau sortu da urteetan zehar irakaskuntza prosezuan bildu ditudan baliabide erabilgarriak biltegiratzeko. Hemen, nik egindako atazak eta baita beste lankide batzuenak eta nire klaseetan erabiltzen ditudanak topatuko dituzue. Etengabeko eraikitze eta berrikuste prozesuan dagoen gunea da.",n:"Izena",e:"Zure posta elektronikoa",m:"Mezua",b:"Bidali mezua",priv:"Zure datuak erantzuteko bakarrik erabiliko dira, eta Web3Forms zerbitzuaren bidez bidaltzen dira.",off:"Inprimakia ez dago oraindik aktibatuta.",ok:"Mezua bidali da. Eskerrik asko idazteagatik.",ko:"Ezin izan da bidali. Saiatu berriro geroago."}
+ es:{h:"Sobre este sitio",t:"Esta web se ha creado para reunir los recursos útiles que he ido recopilando a lo largo de los años en el proceso de enseñanza. Aquí encontraréis actividades hechas por mí, también las de otros compañeros y compañeras, y las que utilizo en mis clases. Es un espacio en continuo proceso de construcción y revisión.",off:"El formulario todavía no está activado.",ok:"Mensaje enviado. Gracias por escribir.",ko:"No se ha podido enviar. Vuelve a intentarlo más tarde."},
+ eu:{h:"Gune honi buruz",t:"Webgune hau sortu da urteetan zehar irakaskuntza prosezuan bildu ditudan baliabide erabilgarriak biltegiratzeko. Hemen, nik egindako atazak eta baita beste lankide batzuenak eta nire klaseetan erabiltzen ditudanak topatuko dituzue. Etengabeko eraikitze eta berrikuste prozesuan dagoen gunea da.",off:"Inprimakia ez dago oraindik aktibatuta.",ok:"Mezua bidali da. Eskerrik asko idazteagatik.",ko:"Ezin izan da bidali. Saiatu berriro geroago."}
 };
 const $=id=>document.getElementById(id);
-let ui="es",sec="hez",on=new Set(["es","eu","en"]);
+let ui="eu",sec="hez",on=new Set(["eu","es","en"]);
 const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 function btn(parent,html,pressed,click){
  const b=document.createElement("button");b.type="button";b.innerHTML=html;
@@ -356,7 +340,7 @@ function btn(parent,html,pressed,click){
 }
 function list(){
  const t=T[ui],q=norm($("q").value.trim()),s=SECCIONES.find(x=>x.id===sec);
- const items=RECURSOS.filter(r=>(q||r.s===sec&&(sec!=="eip1"||r.a===area))&&r.l.some(l=>on.has(l))&&norm([r.t,r.d.es,r.d.eu,r.tags].join(" ")).includes(q));
+ const items=RECURSOS.filter(r=>(q||r.s===sec&&(sec!=="eip1"||r.a===area))&&r.l.some(l=>on.has(l))&&norm([r.t,r.d.es,r.d.eu,r.tags].join(" ")).includes(q)).sort((a,b)=>b.l.includes("eu")-a.l.includes("eu"));
  $("h").textContent=q?t.res:s.n[ui];$("desc").textContent=q?"":s.d[ui];
  document.documentElement.style.setProperty("--c",q?"#586074":s.c);
  const card=r=>`<article><h3>${r.u?`<a href="${r.u}" target="_blank" rel="noopener">${r.t}</a>`:r.t}</h3>${r.d[ui]?`<p>${r.d[ui]}</p>`:""}<small>${r.l.map(l=>t.l[l]).join(", ")}${r.u?"":". "+t.pend}</small><small>${r.tags}</small></article>`;
@@ -372,26 +356,13 @@ function render(){
  document.title="Saioa Bacigalupe · "+t.title;$("title").textContent=t.title;$("flabel").textContent=t.f;
  $("q").placeholder=t.q;$("q").setAttribute("aria-label",t.q);
  ["ui","nav","filters","areas"].forEach(i=>$(i).innerHTML="");$("ui").setAttribute("aria-label",t.web);
- [["es","Castellano"],["eu","Euskara"]].forEach(([k,n])=>btn($("ui"),n,ui===k,()=>{ui=k;render()}));
+ [["eu","Euskara"],["es","Castellano"]].forEach(([k,n])=>btn($("ui"),n,ui===k,()=>{ui=k;render()}));
  SECCIONES.forEach(s=>btn($("nav"),`<span class="pencil"></span><span>${s.n[ui]}</span>`,sec===s.id,()=>{sec=s.id;$("q").value="";render()}).style.setProperty("--c",s.c));
- ["es","eu","en"].forEach(k=>btn($("filters"),t.l[k],on.has(k),()=>{on.has(k)?on.delete(k):on.add(k);render()}));
+ ["eu","es","en"].forEach(k=>btn($("filters"),t.l[k],on.has(k),()=>{on.has(k)?on.delete(k):on.add(k);render()}));
  if(sec==="eip1")Object.keys(AREAS).forEach(k=>btn($("areas"),AREAS[k][ui],area===k,()=>{area=k;$("q").value="";render()}));
  const o=SOBRE[ui];$("sh").textContent=o.h;$("st").textContent=o.t;
- $("ln").textContent=o.n;$("le").textContent=o.e;$("lm").textContent=o.m;$("send").textContent=o.b;$("priv").textContent=o.priv;
- $("send").disabled=!CLAVE;$("estado").textContent=CLAVE?"":o.off;
  list();
 }
-$("f").onsubmit=async e=>{
- e.preventDefault();const form=e.target,data=new FormData(form);
- data.append("access_key",CLAVE);data.append("subject","Mensaje desde la web de recursos");
- $("send").disabled=true;
- try{
-  const r=await fetch("https://api.web3forms.com/submit",{method:"POST",body:data});
-  if(!(await r.json()).success)throw 0;
-  form.reset();$("estado").textContent=SOBRE[ui].ok;
- }catch{$("estado").textContent=SOBRE[ui].ko}
- $("send").disabled=false;
-};
 $("q").oninput=list;render();
 </script>
 </body>
