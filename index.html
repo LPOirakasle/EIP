@@ -67,7 +67,6 @@ footer{margin-top:3rem;border-top:1px solid var(--line);padding-top:1rem;color:v
  <header>
   <div class="row top"><strong><a href="#sobre" style="text-decoration:none">Saioa Bacigalupe</a></strong><div class="row" id="ui" role="group"></div></div>
   <h1 id="title"></h1>
-  <p id="intro"></p>
  </header>
  <nav id="nav"></nav>
  <input type="search" id="q">
@@ -338,8 +337,8 @@ const SECCIONES=[
  {id:"doc",c:"#8250b5",n:{es:"Para docentes",eu:"Irakasleentzat"},d:{es:"Recursos para quienes se dedican a la docencia.",eu:"Irakaskuntzan aritzen direnentzako baliabideak."}}
 ];
 const T={
- es:{title:"Recursos para el aula",intro:"Soy profesora de Formación Profesional y del Máster de Deusto. Aquí comparto los materiales que me parecen útiles.",web:"Idioma de la web",q:"Buscar por título, tema o #etiqueta",f:"Recursos en:",empty:"Todavía no hay recursos publicados en esta sección.",none:"Ningún recurso coincide. Prueba otra búsqueda o activa más idiomas.",pend:"Enlace pendiente",res:"Resultados de la búsqueda",l:{es:"Castellano",eu:"Euskera",en:"Inglés"}},
- eu:{title:"Gelarako baliabideak",intro:"Lanbide Heziketako eta Deustuko Masterreko irakaslea naiz. Hemen baliagarri iruditzen zaizkidan materialak partekatzen ditut.",web:"Webaren hizkuntza",q:"Bilatu izenburua, gaia edo #etiketa",f:"Baliabideen hizkuntza:",empty:"Oraindik ez dago baliabiderik atal honetan.",none:"Ez dago bat datorren baliabiderik. Saiatu beste bilaketa bat edo aktibatu hizkuntza gehiago.",pend:"Esteka falta da",res:"Bilaketaren emaitzak",l:{es:"Gaztelania",eu:"Euskara",en:"Ingelesa"}}
+ es:{title:"Recursos para el aula",web:"Idioma de la web",q:"Buscar por título, tema o #etiqueta",f:"Recursos en:",empty:"Todavía no hay recursos publicados en esta sección.",none:"Ningún recurso coincide. Prueba otra búsqueda o activa más idiomas.",pend:"Enlace pendiente",res:"Resultados de la búsqueda",l:{es:"Castellano",eu:"Euskera",en:"Inglés"}},
+ eu:{title:"Gelarako baliabideak",web:"Webaren hizkuntza",q:"Bilatu izenburua, gaia edo #etiketa",f:"Baliabideen hizkuntza:",empty:"Oraindik ez dago baliabiderik atal honetan.",none:"Ez dago bat datorren baliabiderik. Saiatu beste bilaketa bat edo aktibatu hizkuntza gehiago.",pend:"Esteka falta da",res:"Bilaketaren emaitzak",l:{es:"Gaztelania",eu:"Euskara",en:"Ingelesa"}}
 };
 /* FORMULARIO: crea una clave gratuita en web3forms.com con tu correo
    y pégala entre las comillas. Los mensajes te llegarán por email. */
@@ -370,7 +369,7 @@ function list(){
 }
 function render(){
  const t=T[ui];document.documentElement.lang=ui;
- document.title="Saioa Bacigalupe · "+t.title;$("title").textContent=t.title;$("intro").textContent=t.intro;$("flabel").textContent=t.f;
+ document.title="Saioa Bacigalupe · "+t.title;$("title").textContent=t.title;$("flabel").textContent=t.f;
  $("q").placeholder=t.q;$("q").setAttribute("aria-label",t.q);
  ["ui","nav","filters","areas"].forEach(i=>$(i).innerHTML="");$("ui").setAttribute("aria-label",t.web);
  [["es","Castellano"],["eu","Euskara"]].forEach(([k,n])=>btn($("ui"),n,ui===k,()=>{ui=k;render()}));
